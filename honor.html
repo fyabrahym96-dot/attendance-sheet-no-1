@@ -6,7 +6,7 @@
 <title>لوحة الشرف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#33182F; --muted:#86697F; --plum:#5B2149; --rose:#C26A87; --blush:#F3D9DF;
@@ -412,35 +412,35 @@ function makeCertificate(cls,rank){
   c.fillStyle=T.line[2];[[78,78],[W-78,78],[78,H-78],[W-78,H-78]].forEach(function(p){c.save();c.translate(p[0],p[1]);c.rotate(Math.PI/4);c.fillRect(-16,-16,32,32);c.restore();});
   // logos + school
   drawLogo(c,LOGOS[0],W-260,215,170); drawLogo(c,LOGOS[1],260,215,170);
-  c.fillStyle="#86697F";c.font="500 40px Tajawal";c.fillText("ثانوية الجامعة الأهلية بالخرج",W/2,170);
+  c.fillStyle="#86697F";c.font="400 40px Amiri";c.fillText("ثانوية الجامعة الأهلية بالخرج",W/2,170);
   // title
   var tg=c.createLinearGradient(W/2-450,0,W/2+450,0);
   if(top){tg.addColorStop(0,"#8C6224");tg.addColorStop(.35,"#D9B464");tg.addColorStop(.5,"#B8893A");tg.addColorStop(.7,"#E3C47E");tg.addColorStop(1,"#8C6224");}
   else{tg.addColorStop(0,"#5B2149");tg.addColorStop(.5,"#B5507A");tg.addColorStop(1,"#5B2149");}
-  c.fillStyle=tg;c.font="800 128px Cairo";c.fillText(T.title,W/2,320);
-  c.fillStyle=T.accent;c.font="500 46px Tajawal";c.fillText("في المشاركة الصفية · مادة اللغة الإنجليزية",W/2,440);
+  c.fillStyle=tg;c.font="700 140px 'Aref Ruqaa'";c.fillText(T.title,W/2,320);
+  c.fillStyle=T.accent;c.font="400 46px Amiri";c.fillText("في المشاركة الصفية · مادة اللغة الإنجليزية",W/2,440);
   // body
-  c.fillStyle=T.ink;c.font="500 48px Tajawal";c.fillText("تتقدّم معلمة اللغة الإنجليزية بخالص الشكر والتقدير للطالبة",W/2,560);
-  fitFont(c,name,"800",120,"Cairo",W-600);c.fillStyle=top?tg:T.accent;c.fillText(name,W/2,690);
+  c.fillStyle=T.ink;c.font="400 48px Amiri";c.fillText("تتقدّم معلمة اللغة الإنجليزية بخالص الشكر والتقدير للطالبة",W/2,560);
+  fitFont(c,name,"700",132,"'Aref Ruqaa'",W-600);c.fillStyle=top?tg:T.accent;c.fillText(name,W/2,690);
   c.strokeStyle=T.line[2];c.lineWidth=3;c.beginPath();c.moveTo(W/2-420,780);c.lineTo(W/2-40,780);c.moveTo(W/2+40,780);c.lineTo(W/2+420,780);c.stroke();
   c.save();c.translate(W/2,780);c.rotate(Math.PI/4);c.fillStyle=T.line[2];c.fillRect(-11,-11,22,22);c.restore();
   var emo=rank<=3?MED[rank-1]:(top?"🏅":"🌟");
-  c.fillStyle=T.accent;c.font="700 58px Cairo";c.fillText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls,W/2,880);
+  c.fillStyle=T.accent;c.font="700 58px Amiri";c.fillText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls,W/2,880);
   c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-  var pw=(function(){c.font="700 58px Cairo";var w=c.measureText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls).width;c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";return w;})();
+  var pw=(function(){c.font="700 58px Amiri";var w=c.measureText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls).width;c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";return w;})();
   c.fillText(emo,W/2+pw/2+60,875);c.fillText(emo,W/2-pw/2-60,875);
   var L=top?["تقديرًا لتميّزها وتفاعلها المتألّق وحرصها الدائم على المشاركة،","متمنّين لها مزيدًا من التفوّق والنجاح 🤍"]
            :["شكرًا لحضورها الجميل ومشاركتها الفاعلة؛ فهي نجمة من نجمات فصلها،","متمنّين لها دوام التألّق والإبداع 🤍"];
-  c.fillStyle=T.ink;c.font="500 46px Tajawal";c.fillText(L[0],W/2,985);c.fillText(L[1],W/2,1055);
+  c.fillStyle=T.ink;c.font="400 46px Amiri";c.fillText(L[0],W/2,985);c.fillText(L[1],W/2,1055);
   // signatures
-  c.fillStyle="#86697F";c.font="500 36px Tajawal";
+  c.fillStyle="#86697F";c.font="400 36px Amiri";
   c.fillText("معلمة المادة",W-430,1210);c.fillText("الفصل الدراسي الأول",430,1210);
-  c.fillStyle=T.ink;c.font="700 42px Cairo";c.fillText("أ. فيّ الدغفق",W-430,1270);c.fillText("١٤٤٨هـ",430,1270);
+  c.fillStyle=T.ink;c.font="700 50px 'Aref Ruqaa'";c.fillText("أ. فيّ الدغفق",W-430,1270);c.fillText("١٤٤٨هـ",430,1270);
   // seal
   var sg=c.createRadialGradient(W/2-20,1240,10,W/2,1255,120);sg.addColorStop(0,T.seal[0]);sg.addColorStop(1,T.seal[1]);
   c.fillStyle=sg;c.beginPath();for(var k=0;k<48;k++){var a=k*Math.PI/24,r=k%2?102:118;c.lineTo(W/2+Math.cos(a)*r,1255+Math.sin(a)*r);}c.closePath();c.fill();
   c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3;c.beginPath();c.arc(W/2,1255,82,0,Math.PI*2);c.stroke();
-  c.fillStyle="#fff";c.font="800 40px Cairo";c.fillText(top?"متميّزة":"مُشاركة",W/2,1238);c.font="700 26px Tajawal";c.fillText(top?"نجمة الفصل":"فاعلة",W/2,1285);
+  c.fillStyle="#fff";c.font="700 44px 'Aref Ruqaa'";c.fillText(top?"متميّزة":"مُشاركة",W/2,1238);c.font="700 26px Amiri";c.fillText(top?"نجمة الفصل":"فاعلة",W/2,1285);
   return cv;
 }
 function openCertificate(who){
@@ -448,7 +448,7 @@ function openCertificate(who){
   certName=DATA[cls][rank-1][0];
   var modal=document.getElementById("modal"), img=document.getElementById("wpImg");
   img.removeAttribute("src"); modal.classList.add("open");
-  var ready=Promise.all([document.fonts.load("800 80px Cairo"),document.fonts.load("700 80px Cairo"),document.fonts.load("500 40px Tajawal")]
+  var ready=Promise.all([document.fonts.load("700 80px 'Aref Ruqaa'"),document.fonts.load("700 50px Amiri"),document.fonts.load("400 40px Amiri")]
     .concat(LOGOS.map(function(im){return im.complete?null:new Promise(function(r){im.onload=im.onerror=r;});})));
   Promise.race([ready, new Promise(function(r){setTimeout(r,2500);})]).catch(function(){}).then(function(){
     makeCertificate(cls,rank).toBlob(function(b){ certBlob=b; img.src=URL.createObjectURL(b); },"image/png");
