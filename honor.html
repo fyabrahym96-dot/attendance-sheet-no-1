@@ -173,9 +173,9 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,10vw,96px);li
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;
   background:#33182fb3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal.open{display:flex}
-.sheet{background:#FFFBF6;border-radius:28px;padding:18px;width:min(380px,100%);max-height:100%;overflow:auto;text-align:center;
+.sheet{background:#FFFBF6;border-radius:28px;padding:18px;width:min(560px,100%);max-height:100%;overflow:auto;text-align:center;
   box-shadow:0 30px 80px #0005;animation:rise .4s ease}
-.sheet img{width:100%;max-width:280px;border-radius:30px;box-shadow:0 14px 40px #5b214933;display:block;margin:0 auto;aspect-ratio:1170/2532;background:#f4ebe4}
+.sheet img{width:100%;border-radius:10px;box-shadow:0 14px 40px #5b214933;display:block;margin:0 auto;aspect-ratio:2000/1414;background:#f4ebe4}
 .sheet p{font-size:13px;color:var(--muted);margin:12px 4px 4px;line-height:1.7}
 .sheet .btns{display:flex;gap:8px;margin-top:12px}
 .sheet button,.sheet a{flex:1;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:16px;padding:13px;cursor:pointer;text-decoration:none}
@@ -190,11 +190,11 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,10vw,96px);li
 </div>
 <canvas id="sky"></canvas>
 <canvas id="confetti"></canvas>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="صورة قفل الجوال">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="شهادة الطالبة">
   <div class="sheet">
-    <img id="wpImg" alt="صورة لقفل الجوال">
-    <p>اضغطي مطوّلًا على الصورة واختاري «حفظ في الصور»، ثم اجعليها خلفية لقفل جوالك 🤍</p>
-    <div class="btns"><button class="save" id="wpSave">حفظ الصورة</button><button class="close" id="wpClose">إغلاق</button></div>
+    <img id="wpImg" alt="شهادة الطالبة">
+    <p>اضغطي «تحميل الشهادة»، أو اضغطي مطوّلًا على الصورة واختاري «حفظ في الصور» 🤍</p>
+    <div class="btns"><button class="save" id="wpSave">تحميل الشهادة</button><button class="close" id="wpClose">إغلاق</button></div>
   </div>
 </div>
 
@@ -207,7 +207,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,10vw,96px);li
   </header>
 
   <nav class="tabs" id="tabs"></nav>
-  <p class="hint">📱 اضغطي على اسم ابنتك لتحصلي على صورة خاصة بها لقفل جوالك</p>
+  <p class="hint">🎓 اضغطي على اسم ابنتك لتحميل شهادتها</p>
   <main id="view"></main>
 
   <p class="note">الترتيب حسب مجموع نقاط المشاركة · اضغطي أي فصل لعرض منصّته</p>
@@ -385,79 +385,86 @@ function tick(){
 
 addEventListener("resize",function(){sizeSky();sizeCf();});
 
-/* ---------- lock-screen wallpaper ---------- */
-var MSG={
-  1:["كوني فخورة بابنتكِ","تصدّرت فصلها بجدّها واجتهادها،","وهذا المركز ثمرة تربيتكِ ودعائكِ."],
-  2:["كوني فخورة بابنتكِ","نجمة من نجمات فصلها،","وكل مشاركة منها خطوة نحو حلمها."],
-  3:["كوني فخورة بابنتكِ","تألّقت بين زميلاتها،","واجتهادها اليوم نجاحها غدًا."],
-  0:["كوني فخورة بابنتكِ","نجمة تكبر كل يوم،","واجتهادها يستحق فخركِ ودعاءكِ."]
-};
-var wpBlob=null, wpName="";
+/* ---------- certificates ---------- */
+var LOGOS=[new Image(),new Image()]; LOGOS[0].src="logo-jameah.png"; LOGOS[1].src="logo-2.png";
+var certBlob=null, certName="";
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function blob(c,x,y,r,col){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
-function makeWallpaper(cls,rank){
-  var person=DATA[cls][rank-1], name=person[0];
-  var W=1170,H=2532,cv=document.createElement("canvas");cv.width=W;cv.height=H;
-  var c=cv.getContext("2d"); c.direction="rtl"; c.textAlign="center"; c.textBaseline="middle";
-  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FCF1EE");g.addColorStop(.5,"#F7EBDF");g.addColorStop(1,"#EEE7F6");
-  c.fillStyle=g;c.fillRect(0,0,W,H);
-  blob(c,W*.9,H*.18,760,"rgba(242,201,211,.85)");blob(c,W*.05,H*.78,820,"rgba(243,225,190,.9)");blob(c,W*.6,H*.52,600,"rgba(220,210,238,.6)");
-  // gold geometry, fading downward
-  c.lineWidth=1.6;
-  for(var y=0;y<1100;y+=150){for(var x=-75;x<W+150;x+=150){
-    c.strokeStyle="rgba(201,162,90,"+(0.32*(1-y/1100)).toFixed(3)+")";
-    c.save();c.translate(x+(y/150%2?75:0),y);c.strokeRect(-34,-34,68,68);c.rotate(Math.PI/4);c.strokeRect(-34,-34,68,68);c.restore();}}
-  // frame
-  c.strokeStyle="rgba(184,137,58,.55)";c.lineWidth=3;rr(c,54,54,W-108,H-108,70);c.stroke();
-  c.strokeStyle="rgba(184,137,58,.25)";c.lineWidth=2;rr(c,74,74,W-148,H-148,56);c.stroke();
-  // card
-  c.save();c.shadowColor="rgba(91,33,73,.16)";c.shadowBlur=80;c.shadowOffsetY=30;
-  c.fillStyle="rgba(255,253,249,.82)";rr(c,110,980,W-220,1260,64);c.fill();c.restore();
-  c.strokeStyle="rgba(233,203,134,.9)";c.lineWidth=2;rr(c,132,1002,W-264,1216,50);c.stroke();
-  // medal
-  c.font="190px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-  c.fillText(rank<=3?MED[rank-1]:"🌟",W/2,980);
-  // place
-  c.fillStyle="#5B2149";c.font="700 66px Cairo";c.fillText("المركز "+ORD[rank-1],W/2,1170);
-  c.strokeStyle="#C9A25A";c.lineWidth=3;c.beginPath();c.moveTo(W/2-330,1170);c.lineTo(W/2-230,1170);c.moveTo(W/2+230,1170);c.lineTo(W/2+330,1170);c.stroke();
-  // name with gold foil
-  var fs=150;c.font="800 "+fs+"px Cairo";while(c.measureText(name).width>W-320&&fs>70){fs-=6;c.font="800 "+fs+"px Cairo";}
-  var fg=c.createLinearGradient(200,0,W-200,0);fg.addColorStop(0,"#8C6224");fg.addColorStop(.35,"#D9B464");fg.addColorStop(.5,"#B8893A");fg.addColorStop(.7,"#E3C47E");fg.addColorStop(1,"#8C6224");
-  c.fillStyle=fg;c.fillText(name,W/2,1355);
-  c.fillStyle="#86697F";c.font="500 44px Tajawal";c.fillText("فصل "+cls+" · اللغة الإنجليزية",W/2,1500);
-  // ornament
-  c.fillStyle="#C9A25A";c.save();c.translate(W/2,1600);c.rotate(Math.PI/4);c.fillRect(-12,-12,24,24);c.restore();
-  c.strokeStyle="rgba(201,162,90,.7)";c.lineWidth=2;c.beginPath();c.moveTo(W/2-260,1600);c.lineTo(W/2-36,1600);c.moveTo(W/2+36,1600);c.lineTo(W/2+260,1600);c.stroke();
-  // message
-  var m=MSG[rank<=3?rank:0];
-  c.fillStyle="#C26A87";c.font="700 66px Cairo";c.fillText(m[0]+" 🤍",W/2,1740);
-  c.fillStyle="#33182F";c.font="500 50px Tajawal";c.fillText(m[1],W/2,1860);c.fillText(m[2],W/2,1945);
-  c.fillStyle="#5B2149";c.font="700 46px Cairo";c.fillText("✨ "+name.split(" ")[0]+"… فخر أمّها ✨",W/2,2090);
-  // footer
-  c.fillStyle="rgba(91,33,73,.55)";c.font="500 36px Tajawal";c.fillText("لوحة الشرف · الأول الثانوي · من معلمة اللغة الإنجليزية",W/2,H-190);
+function fitFont(c,txt,weight,size,family,max){c.font=weight+" "+size+"px "+family;while(c.measureText(txt).width>max&&size>30){size-=4;c.font=weight+" "+size+"px "+family;}return size;}
+function drawLogo(c,img,cx,cy,h){ if(!img.complete||!img.naturalWidth) return; var w=img.naturalWidth*h/img.naturalHeight; c.drawImage(img,cx-w/2,cy-h/2,w,h); }
+function makeCertificate(cls,rank){
+  var name=DATA[cls][rank-1][0], top=rank<=5;
+  var T=top?{bg:["#FFFCF5","#FBF1E2"],b1:"rgba(243,225,190,.9)",b2:"rgba(242,201,211,.55)",line:["#8C6224","#E9CB86","#B8893A"],
+             title:"شهادة تميّز",ink:"#33182F",accent:"#5B2149",seal:["#E9CB86","#B8893A"]}
+           :{bg:["#FFFAFB","#F6EEF6"],b1:"rgba(242,201,211,.75)",b2:"rgba(220,210,238,.7)",line:["#8E6F9E","#E7C6D3","#B57A95"],
+             title:"شهادة شكر وتقدير",ink:"#33182F",accent:"#8A3A63",seal:["#F1C6D4","#B57A95"]};
+  var W=2000,H=1414,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var c=cv.getContext("2d");c.direction="rtl";c.textAlign="center";c.textBaseline="middle";
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  blob(c,W*.88,H*.12,700,T.b1);blob(c,W*.1,H*.92,760,T.b2);
+  // faint geometry
+  c.lineWidth=1.4;c.strokeStyle="rgba(184,137,58,.10)";
+  for(var y=60;y<H;y+=140){for(var x=60;x<W;x+=140){c.save();c.translate(x+(y/140%2?70:0),y);c.strokeRect(-30,-30,60,60);c.rotate(Math.PI/4);c.strokeRect(-30,-30,60,60);c.restore();}}
+  // frames
+  var lg=c.createLinearGradient(0,0,W,0);lg.addColorStop(0,T.line[0]);lg.addColorStop(.5,T.line[1]);lg.addColorStop(1,T.line[2]);
+  c.strokeStyle=lg;c.lineWidth=14;rr(c,40,40,W-80,H-80,30);c.stroke();
+  c.lineWidth=3;rr(c,78,78,W-156,H-156,20);c.stroke();
+  c.fillStyle=T.line[2];[[78,78],[W-78,78],[78,H-78],[W-78,H-78]].forEach(function(p){c.save();c.translate(p[0],p[1]);c.rotate(Math.PI/4);c.fillRect(-16,-16,32,32);c.restore();});
+  // logos + school
+  drawLogo(c,LOGOS[0],W-260,215,170); drawLogo(c,LOGOS[1],260,215,170);
+  c.fillStyle="#86697F";c.font="500 40px Tajawal";c.fillText("ثانوية الجامعة الأهلية بالخرج",W/2,170);
+  // title
+  var tg=c.createLinearGradient(W/2-450,0,W/2+450,0);
+  if(top){tg.addColorStop(0,"#8C6224");tg.addColorStop(.35,"#D9B464");tg.addColorStop(.5,"#B8893A");tg.addColorStop(.7,"#E3C47E");tg.addColorStop(1,"#8C6224");}
+  else{tg.addColorStop(0,"#5B2149");tg.addColorStop(.5,"#B5507A");tg.addColorStop(1,"#5B2149");}
+  c.fillStyle=tg;c.font="800 128px Cairo";c.fillText(T.title,W/2,320);
+  c.fillStyle=T.accent;c.font="500 46px Tajawal";c.fillText("في المشاركة الصفية · مادة اللغة الإنجليزية",W/2,440);
+  // body
+  c.fillStyle=T.ink;c.font="500 48px Tajawal";c.fillText("تتقدّم معلمة اللغة الإنجليزية بخالص الشكر والتقدير للطالبة",W/2,560);
+  fitFont(c,name,"800",120,"Cairo",W-600);c.fillStyle=top?tg:T.accent;c.fillText(name,W/2,690);
+  c.strokeStyle=T.line[2];c.lineWidth=3;c.beginPath();c.moveTo(W/2-420,780);c.lineTo(W/2-40,780);c.moveTo(W/2+40,780);c.lineTo(W/2+420,780);c.stroke();
+  c.save();c.translate(W/2,780);c.rotate(Math.PI/4);c.fillStyle=T.line[2];c.fillRect(-11,-11,22,22);c.restore();
+  var emo=rank<=3?MED[rank-1]:(top?"🏅":"🌟");
+  c.fillStyle=T.accent;c.font="700 58px Cairo";c.fillText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls,W/2,880);
+  c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  var pw=(function(){c.font="700 58px Cairo";var w=c.measureText("لحصولها على المركز "+ORD[rank-1]+" في فصل "+cls).width;c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";return w;})();
+  c.fillText(emo,W/2+pw/2+60,875);c.fillText(emo,W/2-pw/2-60,875);
+  var L=top?["تقديرًا لتميّزها وتفاعلها المتألّق وحرصها الدائم على المشاركة،","متمنّين لها مزيدًا من التفوّق والنجاح 🤍"]
+           :["شكرًا لحضورها الجميل ومشاركتها الفاعلة؛ فهي نجمة من نجمات فصلها،","متمنّين لها دوام التألّق والإبداع 🤍"];
+  c.fillStyle=T.ink;c.font="500 46px Tajawal";c.fillText(L[0],W/2,985);c.fillText(L[1],W/2,1055);
+  // signatures
+  c.fillStyle="#86697F";c.font="500 36px Tajawal";
+  c.fillText("معلمة المادة",W-430,1210);c.fillText("الفصل الدراسي الأول",430,1210);
+  c.fillStyle=T.ink;c.font="700 42px Cairo";c.fillText("أ. فيّ الدغفق",W-430,1270);c.fillText("١٤٤٨هـ",430,1270);
+  // seal
+  var sg=c.createRadialGradient(W/2-20,1240,10,W/2,1255,120);sg.addColorStop(0,T.seal[0]);sg.addColorStop(1,T.seal[1]);
+  c.fillStyle=sg;c.beginPath();for(var k=0;k<48;k++){var a=k*Math.PI/24,r=k%2?102:118;c.lineTo(W/2+Math.cos(a)*r,1255+Math.sin(a)*r);}c.closePath();c.fill();
+  c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3;c.beginPath();c.arc(W/2,1255,82,0,Math.PI*2);c.stroke();
+  c.fillStyle="#fff";c.font="800 40px Cairo";c.fillText(top?"متميّزة":"مُشاركة",W/2,1238);c.font="700 26px Tajawal";c.fillText(top?"نجمة الفصل":"فاعلة",W/2,1285);
   return cv;
 }
-function openWallpaper(who){
+function openCertificate(who){
   var parts=who.split("|"), cls=parts[0], rank=+parts[1];
-  wpName=DATA[cls][rank-1][0];
+  certName=DATA[cls][rank-1][0];
   var modal=document.getElementById("modal"), img=document.getElementById("wpImg");
   img.removeAttribute("src"); modal.classList.add("open");
-  Promise.all([document.fonts.load("800 80px Cairo"),document.fonts.load("700 80px Cairo"),document.fonts.load("500 40px Tajawal")]).catch(function(){}).then(function(){
-    var cv=makeWallpaper(cls,rank);
-    cv.toBlob(function(b){ wpBlob=b; img.src=URL.createObjectURL(b); },"image/png");
+  var ready=Promise.all([document.fonts.load("800 80px Cairo"),document.fonts.load("700 80px Cairo"),document.fonts.load("500 40px Tajawal")]
+    .concat(LOGOS.map(function(im){return im.complete?null:new Promise(function(r){im.onload=im.onerror=r;});})));
+  Promise.race([ready, new Promise(function(r){setTimeout(r,2500);})]).catch(function(){}).then(function(){
+    makeCertificate(cls,rank).toBlob(function(b){ certBlob=b; img.src=URL.createObjectURL(b); },"image/png");
   });
 }
 view.addEventListener("click",function(e){
   var t=e.target.closest("[data-who]"); if(!t) return;
-  e.stopPropagation(); e.preventDefault(); openWallpaper(t.getAttribute("data-who"));
+  e.stopPropagation(); e.preventDefault(); openCertificate(t.getAttribute("data-who"));
 },true);
 document.getElementById("wpClose").onclick=function(){document.getElementById("modal").classList.remove("open");};
 document.getElementById("modal").addEventListener("click",function(e){ if(e.target.id==="modal") this.classList.remove("open"); });
 document.getElementById("wpSave").onclick=function(){
-  if(!wpBlob) return;
-  var file=new File([wpBlob],"لوحة-الشرف-"+wpName+".png",{type:"image/png"});
-  if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:wpName}).catch(function(){}); return; }
-  var a=document.createElement("a"); a.href=URL.createObjectURL(wpBlob); a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  if(!certBlob) return;
+  var file=new File([certBlob],"شهادة-"+certName+".png",{type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:"شهادة "+certName}).catch(function(){}); return; }
+  var a=document.createElement("a"); a.href=URL.createObjectURL(certBlob); a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
 };
 sizeSky(); sizeCf(); drawSky(); go("all");
 })();
